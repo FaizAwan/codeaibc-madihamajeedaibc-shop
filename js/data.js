@@ -1,36 +1,37 @@
-// Data helpers for the shop. Loaded before js/main.js.
+// Sample catalogue data and shared helpers.
 
-const CATEGORIES = [
-  { slug: "electronics", name: "Electronics", image: "images/electronics.jpg" },
-  { slug: "fashion", name: "Fashion", image: "images/fashion.jpg" },
-  { slug: "home", name: "Home & Living", image: "images/home.jpg" },
-  { slug: "sports", name: "Sports", image: "images/sports.jpg" }
-];
-
-const PRODUCTS = [
-  { id: 1, name: "Wireless Headphones", category: "electronics", price: 4500, rating: 4, tag: "New", image: "images/headphones.jpg" },
-  { id: 2, name: "Smart Watch", category: "electronics", price: 7200, rating: 5, tag: "Sale", image: "images/watch.jpg" },
-  { id: 3, name: "Cotton Kurta", category: "fashion", price: 2200, rating: 4, tag: "", image: "images/kurta.jpg" },
-  { id: 4, name: "Table Lamp", category: "home", price: 1800, rating: 3, tag: "", image: "images/lamp.jpg" },
-  { id: 5, name: "Yoga Mat", category: "sports", price: 1500, rating: 4, tag: "New", image: "images/yogamat.jpg" }
-];
-
-// Returns the image path, or a placeholder when none is given.
+// Path to a product or category image. Falls back to the placeholder if missing.
 function img(path) {
   return path || "images/placeholder.jpg";
 }
 
-// Formats a number as Pakistani Rupees, e.g. "PKR 4,500".
+// Format a number as Pakistani Rupees.
 function formatPKR(amount) {
   return "PKR " + Number(amount).toLocaleString("en-PK");
 }
 
-// Finds a product by its id.
+// Find a product by its id.
 function getProduct(id) {
-  return PRODUCTS.find(p => p.id === Number(id)) || null;
+  return PRODUCTS.find(function (p) {
+    return p.id === id;
+  });
 }
 
-// Finds a category by its slug.
-function getCategory(slug) {
-  return CATEGORIES.find(c => c.slug === slug) || null;
+// Find a category by its id.
+function getCategory(id) {
+  return CATEGORIES.find(function (c) {
+    return c.id === id;
+  });
 }
+
+const CATEGORIES = [
+  { id: "shoes", name: "Shoes", image: "images/shoes.jpg" },
+  { id: "bags", name: "Bags", image: "images/bags.jpg" },
+  { id: "watches", name: "Watches", image: "images/watches.jpg" }
+];
+
+const PRODUCTS = [
+  { id: "p1", name: "Running Shoes", category: "shoes", price: 4500, rating: 4, tag: "New", image: "images/p1.jpg" },
+  { id: "p2", name: "Leather Bag", category: "bags", price: 6200, rating: 5, tag: "Sale", image: "images/p2.jpg" },
+  { id: "p3", name: "Classic Watch", category: "watches", price: 8900, rating: 4, tag: "Popular", image: "images/p3.jpg" }
+];

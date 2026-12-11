@@ -1,20 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shop</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <h1>Shop</h1>
   </header>
 
   <main>
     <section>
       <h2>Categories</h2>
-      <!-- Category links point to category.html, which is a placeholder and not created yet. -->
       <div id="categoryGrid" class="cat-grid"></div>
     </section>
 
@@ -24,6 +23,7 @@
     </section>
   </main>
 
+  <!-- Data must load before main.js, because main.js uses its helpers -->
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>

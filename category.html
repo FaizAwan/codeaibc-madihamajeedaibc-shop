@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Category</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1><a href="index.html">Shop</a></h1>
+  </header>
+
+  <main>
+    <h2 id="catTitle">Category</h2>
+    <div id="catProducts" class="product-grid"></div>
+    <p id="catEmpty" hidden>No products found in this category.</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script>
+    // Read ?cat=<id>, find the category, and show its products.
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var catId = params.get("cat");
+      var cat = catId ? getCategory(catId) : null;
+
+      var title = document.getElementById("catTitle");
+      var grid = document.getElementById("catProducts");
+      var empty = document.getElementById("catEmpty");
+
+      if (!cat) {
+        title.textContent = "Category not found";
+        empty.hidden = false;
+        return;
+      }
+
+      title.textContent = cat.name;
+      var matches = PRODUCTS.filter(function (p) { return p.category === cat.id; });
+
+      if (matches.length === 0) {
+        empty.hidden = false;
+        return;
+      }
+
+      grid.innerHTML = matches.map(function (p) {
+        var stars = "★".repeat(p.rating) + "☆".repeat(5 - p.rating);
+        return (
+          '<div class="product-card">' +
+            '<img class="product-img" src="' + p.image + '" alt="" ' +
+              'onerror="this.onerror=null;this.src=\'images/placeholder.jpg\';" />' +
+            '<span class="tag"></span>' +
+            '<div class="product-body">' +
+              '<h3 class="product-name"></h3>' +
+              '<div class="stars">' + stars + '</div>' +
+              '<div class="price-row"><span class="price">' + formatPKR(p.price) + '</span></div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      // Set user-supplied text with textContent to avoid HTML injection.
+      var cards = grid.querySelectorAll(".product-card");
+      matches.forEach(function (p, i) {
+        var card = cards[i];
+        card.querySelector(".tag").textContent = p.tag;
+        card.querySelector(".product-name").textContent = p.name;
+        card.querySelector(".product-img").alt = p.name;
+      });
+    })();
+  </script>
+</body>
+</html>

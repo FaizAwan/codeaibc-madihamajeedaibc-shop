@@ -1,68 +1,72 @@
-// Renders the category and product grids. Requires js/data.js.
+// Renders categories and products on the home page.
+// Uses data.js helpers (img, formatPKR, getProduct) and CATEGORIES / PRODUCTS.
 
-// Returns the container with the given id, creating it inside <main> if missing.
-function ensureContainer(id, className) {
-  let el = document.getElementById(id);
-  if (!el) {
-    el = document.createElement("div");
-    el.id = id;
-    el.className = className;
-    const main = document.querySelector("main") || document.body;
-    main.appendChild(el);
-  }
-  return el;
+// Escape text before putting it into HTML templates, to prevent injection.
+function esc(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
-// Builds the HTML for one category card.
+// Build the HTML for one category card. Links to category.html?cat=<id>.
 function categoryCard(cat) {
-  return `
-    <a class="cat-card reveal in" href="category.html?cat=${cat.slug}">
-      <img src="${img(cat.image)}" alt="${cat.name}">
-      <span class="cat-label">${cat.name}</span>
-    </a>`;
+  return (
+    '<a class="cat-card reveal in" href="category.html?cat=' + encodeURIComponent(cat.id) + '">' +
+      '<img src="' + esc(img(cat.image)) + '" alt="' + esc(cat.name) + '" ' +
+        'onerror="this.onerror=null;this.src=\'images/placeholder.jpg\';" />' +
+      '<span class="cat-label">' + esc(cat.name) + '</span>' +
+    '</a>'
+  );
 }
 
-// Builds the HTML for one product card.
+// Build the HTML for one product card.
 function productCard(p) {
-  const stars = "★".repeat(p.rating) + "☆".repeat(5 - p.rating);
-  return `
-    <article class="product-card reveal in">
-      <div class="product-img">
-        ${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
-        <img src="${img(p.image)}" alt="${p.name}">
-      </div>
-      <div class="product-body">
-        <h3 class="product-name">${p.name}</h3>
-        <div class="stars">${stars}</div>
-        <div class="price-row">
-          <span class="price">${formatPKR(p.price)}</span>
-        </div>
-        <button class="btn btn-block" data-id="${p.id}">Add to cart</button>
-      </div>
-    </article>`;
+  return (
+    '<div class="product-card reveal in" data-id="' + esc(p.id) + '">' +
+      '<img class="product-img" src="' + esc(img(p.image)) + '" alt="' + esc(p.name) + '" ' +
+        'onerror="this.onerror=null;this.src=\'images/placeholder.jpg\';" />' +
+      '<span class="tag">' + esc(p.tag) + '</span>' +
+      '<div class="product-body">' +
+        '<h3 class="product-name">' + esc(p.name) + '</h3>' +
+        '<div class="stars">' + "★".repeat(p.rating) + "☆".repeat(5 - p.rating) + '</div>' +
+        '<div class="price-row"><span class="price">' + esc(formatPKR(p.price)) + '</span></div>' +
+        '<button class="btn btn-block" data-id="' + esc(p.id) + '">Add to cart</button>' +
+      '</div>' +
+    '</div>'
+  );
 }
 
-// Draws both grids on the page.
-function render() {
-  const catGrid = ensureContainer("categoryGrid", "cat-grid");
-  const prodGrid = ensureContainer("productGrid", "product-grid");
-  catGrid.innerHTML = CATEGORIES.map(categoryCard).join("");
-  prodGrid.innerHTML = PRODUCTS.map(productCard).join("");
-}
-
-// Handles a click on an "Add to cart" button.
+// Show feedback when "Add to cart" is clicked.
+// NOTE: this only logs to the console. It is not a real cart yet.
 function handleProductClick(id) {
   const product = getProduct(id);
   if (product) {
-    console.log("Added to cart:", product.name);
+    console.log("Add to cart (demo only):", product.name);
   }
 }
 
-// Wire up the page once the DOM is ready.
-document.addEventListener("DOMContentLoaded", () => {
-  render();
-  document.getElementById("productGrid").addEventListener("click", e => {
-    const btn = e.target.closest("[data-id]");
-    if (btn) handleProductClick(btn.dataset.id);
-  });
-});
+// Render both grids into the page.
+function render() {
+  const catGrid = document.getElementById("categoryGrid");
+  const prodGrid = document.getElementById("productGrid");
+
+  if (catGrid) {
+    catGrid.innerHTML = CATEGORIES.map(categoryCard).join("");
+  }
+  if (prodGrid) {
+    prodGrid.innerHTML = PRODUCTS.map(productCard).join("");
+
+    // Event delegation: one listener handles every "Add to cart" button.
+    prodGrid.addEventListener("click", function (event) {
+      const btn = event.target.closest("button[data-id]");
+      if (btn) {
+        handleProductClick(btn.getAttribute("data-id"));
+      }
+    });
+  }
+}
+
+render();
