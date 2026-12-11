@@ -1,192 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShopBloomie.pk · Little Things, Big Smiles!</title>
-  <meta name="description" content="Gifts, toys, beauty and more, delivered across Pakistan with Cash on Delivery." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div id="site-header"></div>
+  <header>
+    <a href="index.html" class="logo">Shop</a>
+  </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-text reveal">
-          <span class="eyebrow">New season · Cash on Delivery</span>
-          <h1>Little things,<br /><span class="grad-text">big smiles.</span></h1>
-          <p>Personalized gifts, playful toys and beauty favourites, picked with love and delivered across Pakistan.</p>
-          <div class="hero-cta">
-            <a href="category.html" class="btn">Shop Now</a>
-            <a href="category.html?cat=personalized-gift-boxes" class="btn btn-ghost">Gift Boxes</a>
-          </div>
-        </div>
-        <div class="hero-visual reveal">
-          <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=900&q=80" alt="Colourful gift boxes" />
-        </div>
-      </div>
-    </section>
+    <h2>Categories</h2>
+    <!-- PLACEHOLDER: category.html is not created yet. The category cards link there. -->
+    <section id="categoryGrid" class="cat-grid"></section>
 
-    <!-- Categories -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Shop by category</h2>
-          <p>Find something special for every occasion.</p>
-        </div>
-        <div class="cat-grid" id="catGrid"></div>
-      </div>
-    </section>
-
-    <!-- Best sellers -->
-    <section class="section section-tint">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Best sellers</h2>
-          <p>Loved by thousands of happy customers.</p>
-        </div>
-        <div class="product-grid" id="bestGrid"></div>
-      </div>
-    </section>
-
-    <!-- New arrivals -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>New arrivals</h2>
-          <p>Fresh picks added this week.</p>
-        </div>
-        <div class="product-grid" id="newGrid"></div>
-      </div>
-    </section>
-
-    <!-- Trending -->
-    <section class="section section-tint">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Trending now</h2>
-          <p>What everyone is gifting right now.</p>
-        </div>
-        <div class="product-grid" id="trendGrid"></div>
-      </div>
-    </section>
-
-    <!-- Personalized gifts banner -->
-    <section class="section">
-      <div class="container promo reveal">
-        <div>
-          <span class="eyebrow">Made just for them</span>
-          <h2>Personalized gift boxes</h2>
-          <p>Add a name, a photo or a message. Every box is packed by hand.</p>
-          <a href="category.html?cat=personalized-gift-boxes" class="btn">Create Yours</a>
-        </div>
-        <img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&q=80" alt="Personalized gift" />
-      </div>
-    </section>
-
-    <!-- Offers -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Today's offers</h2>
-          <p>Limited-time deals across the store.</p>
-        </div>
-        <div class="offer-grid">
-          <div class="offer reveal"><strong>20% OFF</strong><span>Beauty &amp; skincare</span><a href="category.html?cat=beauty-skincare" class="btn btn-small">Shop</a></div>
-          <div class="offer reveal"><strong>Buy 2, Get 1</strong><span>Kids toys</span><a href="category.html?cat=toys-games" class="btn btn-small">Shop</a></div>
-          <div class="offer reveal"><strong>Free Gift</strong><span>On orders above Rs. 3,000</span><a href="category.html" class="btn btn-small">Shop</a></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="section section-tint">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>What customers say</h2>
-        </div>
-        <div class="testi-grid">
-          <blockquote class="testi reveal">"Ordered a personalized box for my sister. The packing was gorgeous!"<cite>— Ayesha, Lahore</cite></blockquote>
-          <blockquote class="testi reveal">"COD was smooth and the toys were exactly as pictured. Will order again."<cite>— Bilal, Karachi</cite></blockquote>
-          <blockquote class="testi reveal">"Fast delivery and the skincare set is my new favourite."<cite>— Mariam, Islamabad</cite></blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- Gallery -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Gifted with love</h2>
-        </div>
-        <div class="gallery">
-          <img class="reveal" src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80" alt="Gift wrapping" />
-          <img class="reveal" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Plush toys" />
-          <img class="reveal" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80" alt="Beauty products" />
-          <img class="reveal" src="https://images.unsplash.com/photo-1512909006721-3d6018887383?w=600&q=80" alt="Flowers and gifts" />
-        </div>
-      </div>
-    </section>
-
-    <!-- Newsletter -->
-    <section class="section">
-      <div class="container newsletter reveal">
-        <h2>Get 10% off your first order</h2>
-        <p>Join our list for new arrivals, offers and gift ideas.</p>
-        <form id="newsletterForm" class="news-form">
-          <input type="email" placeholder="Your email address" required aria-label="Email" />
-          <button class="btn" type="submit">Subscribe</button>
-        </form>
-      </div>
-    </section>
+    <h2>Products</h2>
+    <section id="productGrid" class="product-grid"></section>
   </main>
 
-  <div id="site-footer"></div>
-
+  <!-- Data must load before main.js: main.js reads window.SB created in data.js -->
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
-  <script>
-    /* Page-level code uses the SB namespace from js/main.js */
-    (function () {
-      const $ = (id) => document.getElementById(id);
-      const byTag = (tag) => PRODUCTS.filter((p) => p.tag === tag);
-
-      // Categories
-      $("catGrid").innerHTML = CATEGORIES.map(
-        (c) => `
-        <a href="category.html?cat=${c.slug}" class="cat-card reveal">
-          <img src="${SB.img(c.image, 400)}" alt="${c.name}" loading="lazy" />
-          <span>${c.name}</span>
-        </a>`
-      ).join("");
-
-      // Product sections
-      const fill = (id, list) => {
-        const el = $(id);
-        if (el) el.innerHTML = list.map((p) => SB.productCard(p)).join("");
-      };
-      fill("bestGrid", byTag("Best Seller").slice(0, 8));
-      fill("newGrid", byTag("New").slice(0, 8));
-      fill("trendGrid", PRODUCTS.slice(0, 8));
-
-      // Newsletter
-      const form = $("newsletterForm");
-      if (form) {
-        form.addEventListener("submit", (e) => {
-          e.preventDefault();
-          SB.toast("Thanks for subscribing! 🎉");
-          form.reset();
-        });
-      }
-
-      // Re-run reveal for dynamically inserted cards
-      SB.setupReveal();
-    })();
-  </script>
 </body>
 </html>
