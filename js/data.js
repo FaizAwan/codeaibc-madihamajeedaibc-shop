@@ -1,235 +1,231 @@
-/* ShopBloomie.pk product catalog
-   Prices are in PKR. Images are Unsplash photos (free to use).
-   Each product: id, name, category, price, oldPrice, colors, sizes, stock,
-   tags, badges, description, deliveryDays, images[], rating, reviews[] */
+/* ==========================================================
+   ShopBloomie.pk — Product catalog & shared helpers
+   Exposes a single global namespace: window.SB
+   (SB_* aliases are kept so older code keeps working.)
+   ========================================================== */
 
-window.SB_CATEGORIES = [
-  { slug: "handmade-keychains", name: "Handmade Keychains", icon: "🔑", blurb: "Little charms made by hand" },
-  { slug: "crochet-keychains", name: "Crochet Keychains", icon: "🧶", blurb: "Soft, cuddly yarn friends" },
-  { slug: "resin-keychains", name: "Resin Keychains", icon: "✨", blurb: "Glossy, glittery & sealed in resin" },
-  { slug: "flower-bouquets", name: "Flower Bouquets", icon: "💐", blurb: "Fresh-look blooms for every day" },
-  { slug: "crochet-flower-bouquets", name: "Crochet Flower Bouquets", icon: "🌷", blurb: "Blooms that last forever" },
-  { slug: "artificial-flower-bouquets", name: "Artificial Flower Bouquets", icon: "🌸", blurb: "Lifelike, low-maintenance beauty" },
-  { slug: "customized-gifts", name: "Customized Gifts", icon: "🎀", blurb: "Gifts with your personal touch" },
-  { slug: "birthday-gifts", name: "Birthday Gifts", icon: "🎂", blurb: "Celebrate in pastel style" },
-  { slug: "anniversary-gifts", name: "Anniversary Gifts", icon: "💕", blurb: "Love stories worth remembering" },
-  { slug: "friendship-gifts", name: "Friendship Gifts", icon: "🤍", blurb: "For the bestie who gets you" },
-  { slug: "couple-gifts", name: "Couple Gifts", icon: "💑", blurb: "Matching sweetness for two" },
-  { slug: "gift-hampers", name: "Gift Hampers", icon: "🎁", blurb: "All-in-one gifting in a box" },
-  { slug: "cute-accessories", name: "Cute Accessories", icon: "🎧", blurb: "Little extras that spark joy" },
-  { slug: "mini-surprise-boxes", name: "Mini Surprise Boxes", icon: "📦", blurb: "Tiny boxes full of delight" },
-  { slug: "personalized-gift-boxes", name: "Personalized Gift Boxes", icon: "💌", blurb: "Your name, your message, your box" }
-];
+(function (global) {
+  "use strict";
 
-const SB_IMG = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=80`;
-
-const SB_RAW_PRODUCTS = [
-  {
-    id: "hk-001", name: "Pastel Daisy Acrylic Keychain", category: "handmade-keychains",
-    price: 450, oldPrice: 600, colors: ["Pink", "Lavender", "Cream"], sizes: ["Standard"],
-    stock: 24, tags: ["keychain", "daisy", "acrylic"], badges: ["Best Seller"],
-    description: "A hand-painted acrylic daisy charm on a sturdy metal ring. Light, cute and perfect for bags, keys or phone straps.",
-    deliveryDays: "2-4", rating: 4.8,
-    images: [SB_IMG("1617038260897-41a1f14a8ca0"), SB_IMG("1490750967868-88aa4486c946")],
-    reviews: [
-      { name: "Ayesha K.", rating: 5, text: "Adorable! The colours are even prettier in person." },
-      { name: "Hira M.", rating: 5, text: "Packed beautifully, arrived in 3 days." }
-    ]
-  },
-  {
-    id: "hk-002", name: "Bow & Pearl Charm Keychain", category: "handmade-keychains",
-    price: 520, oldPrice: 700, colors: ["Baby Pink", "White"], sizes: ["Standard"],
-    stock: 15, tags: ["bow", "pearl", "keychain"], badges: ["New"],
-    description: "A delicate satin bow with a faux pearl accent, hung on a silver-tone ring. Feminine and elegant.",
-    deliveryDays: "2-4", rating: 4.7,
-    images: [SB_IMG("1584344533721-8ebe3bcd56c0"), SB_IMG("1606760227091-3dd870d97f1d")],
-    reviews: [{ name: "Sana R.", rating: 5, text: "So cute for my handbag!" }]
-  },
-  {
-    id: "ck-001", name: "Crochet Bunny Keychain", category: "crochet-keychains",
-    price: 780, oldPrice: 950, colors: ["Cream", "Pink", "Lilac"], sizes: ["Small", "Medium"],
-    stock: 12, tags: ["crochet", "bunny", "amigurumi"], badges: ["Best Seller"],
-    description: "A tiny amigurumi bunny crocheted with soft cotton yarn. Huggable, durable and handmade in our studio.",
-    deliveryDays: "3-5", rating: 4.9,
-    images: [SB_IMG("1586952518485-72ff1dbfe5c8"), SB_IMG("1452860606245-08befc0ff44b")],
-    reviews: [
-      { name: "Maryam T.", rating: 5, text: "Looks exactly like the picture. Super soft!" },
-      { name: "Zoya A.", rating: 4, text: "Lovely quality, slightly smaller than I expected." }
-    ]
-  },
-  {
-    id: "ck-002", name: "Crochet Strawberry Keychain", category: "crochet-keychains",
-    price: 650, oldPrice: 800, colors: ["Red & Cream", "Pink & Green"], sizes: ["Small"],
-    stock: 20, tags: ["crochet", "strawberry", "fruit"], badges: [],
-    description: "A plump little strawberry with a leafy top, crocheted in soft cotton yarn. Sweet enough to eat!",
-    deliveryDays: "3-5", rating: 4.6,
-    images: [SB_IMG("1464965911861-746a04b4bca6"), SB_IMG("1586952518485-72ff1dbfe5c8")],
-    reviews: [{ name: "Fatima N.", rating: 5, text: "My sister loved it!" }]
-  },
-  {
-    id: "rk-001", name: "Glitter Resin Flower Keychain", category: "resin-keychains",
-    price: 890, oldPrice: 1100, colors: ["Pink Glitter", "Lavender Shimmer"], sizes: ["Standard"],
-    stock: 9, tags: ["resin", "glitter", "flower"], badges: ["Trending"],
-    description: "Real dried flowers sealed in glossy UV resin with gold glitter flakes. A timeless, glowing keepsake.",
-    deliveryDays: "3-5", rating: 4.9,
-    images: [SB_IMG("1490750967868-88aa4486c946"), SB_IMG("1617038260897-41a1f14a8ca0")],
-    reviews: [{ name: "Noor S.", rating: 5, text: "Stunning shine, looks premium." }]
-  },
-  {
-    id: "rk-002", name: "Resin Heart Charm Keychain", category: "resin-keychains",
-    price: 750, oldPrice: 900, colors: ["Pink", "Clear", "Pastel Mix"], sizes: ["Standard"],
-    stock: 18, tags: ["resin", "heart", "keychain"], badges: [],
-    description: "A translucent heart-shaped resin charm with glitter swirls. Light as a feather and full of sparkle.",
-    deliveryDays: "2-4", rating: 4.5,
-    images: [SB_IMG("1606760227091-3dd870d97f1d"), SB_IMG("1584344533721-8ebe3bcd56c0")],
-    reviews: [{ name: "Laiba J.", rating: 4, text: "Pretty sparkle, nice gift." }]
-  },
-  {
-    id: "fb-001", name: "Blush Rose Hand Bouquet", category: "flower-bouquets",
-    price: 2200, oldPrice: 2600, colors: ["Blush Pink", "Soft Peach", "Ivory"], sizes: ["Small", "Medium", "Large"],
-    stock: 8, tags: ["rose", "bouquet", "fresh"], badges: ["Best Seller"],
-    description: "A hand-tied bouquet of blush roses, baby's breath and eucalyptus wrapped in cream kraft paper and satin ribbon.",
-    deliveryDays: "1-2", rating: 4.9,
-    images: [SB_IMG("1562690868-60bbe7293e94"), SB_IMG("1487530811176-3780de880c2d")],
-    reviews: [
-      { name: "Hina B.", rating: 5, text: "Looked like a luxury florist bouquet!" },
-      { name: "Komal D.", rating: 5, text: "Fresh and fragrant. Lovely packaging." }
-    ]
-  },
-  {
-    id: "fb-002", name: "Pastel Tulip Bouquet", category: "flower-bouquets",
-    price: 1900, oldPrice: 2200, colors: ["Pastel Mix", "Pink & White"], sizes: ["Small", "Medium"],
-    stock: 11, tags: ["tulip", "bouquet", "spring"], badges: ["New"],
-    description: "Soft pastel tulips arranged in a wrap of pearl-coloured paper. A fresh spring feeling in every bunch.",
-    deliveryDays: "1-2", rating: 4.7,
-    images: [SB_IMG("1490750967868-88aa4486c946"), SB_IMG("1487530811176-3780de880c2d")],
-    reviews: [{ name: "Amna Q.", rating: 5, text: "Beautiful colours, perfect gift." }]
-  },
-  {
-    id: "cfb-001", name: "Crochet Rose Bouquet", category: "crochet-flower-bouquets",
-    price: 3200, oldPrice: 3800, colors: ["Pink", "Red", "Lilac"], sizes: ["Small", "Medium", "Large"],
-    stock: 6, tags: ["crochet", "rose", "bouquet"], badges: ["Trending"],
-    description: "Handcrafted crochet roses that never wilt. Each petal is stitched by hand and tied with a satin ribbon.",
-    deliveryDays: "4-6", rating: 4.8,
-    images: [SB_IMG("1487530811176-3780de880c2d"), SB_IMG("1562690868-60bbe7293e94")],
-    reviews: [{ name: "Rabia F.", rating: 5, text: "Gorgeous and lasts forever!" }]
-  },
-  {
-    id: "cfb-002", name: "Crochet Sunflower Mini Bouquet", category: "crochet-flower-bouquets",
-    price: 1800, oldPrice: 2100, colors: ["Yellow", "Cream"], sizes: ["Small"],
-    stock: 14, tags: ["crochet", "sunflower", "mini"], badges: [],
-    description: "A mini bouquet of crochet sunflowers. Bright, cheerful and a perfect desk or shelf decor.",
-    deliveryDays: "4-6", rating: 4.6,
-    images: [SB_IMG("1462275646964-a0e3386b89fa"), SB_IMG("1487530811176-3780de880c2d")],
-    reviews: [{ name: "Sadia I.", rating: 4, text: "Very cute and cheerful." }]
-  },
-  {
-    id: "afb-001", name: "Artificial Peony Bouquet", category: "artificial-flower-bouquets",
-    price: 2700, oldPrice: 3100, colors: ["Blush", "White", "Burgundy"], sizes: ["Medium", "Large"],
-    stock: 10, tags: ["artificial", "peony", "bouquet"], badges: ["Best Seller"],
-    description: "Realistic silk peonies with soft leaves. Zero watering, endless beauty, ideal for home or as a gift.",
-    deliveryDays: "2-4", rating: 4.7,
-    images: [SB_IMG("1487530811176-3780de880c2d"), SB_IMG("1490750967868-88aa4486c946")],
-    reviews: [{ name: "Iqra W.", rating: 5, text: "Looks almost real. Very elegant." }]
-  },
-  {
-    id: "afb-002", name: "Faux Lavender Bundle", category: "artificial-flower-bouquets",
-    price: 1400, oldPrice: 1650, colors: ["Lavender", "Lilac"], sizes: ["Standard"],
-    stock: 22, tags: ["artificial", "lavender", "dried"], badges: [],
-    description: "A fragrance-free faux lavender bundle that smells like a calm summer garden. Long lasting and easy to style.",
-    deliveryDays: "2-4", rating: 4.5,
-    images: [SB_IMG("1462275646964-a0e3386b89fa"), SB_IMG("1487530811176-3780de880c2d")],
-    reviews: [{ name: "Shazia L.", rating: 4, text: "Beautiful lavender tone." }]
-  },
-  {
-    id: "cg-001", name: "Name Engraved Acrylic Plaque", category: "customized-gifts",
-    price: 1600, oldPrice: 1900, colors: ["Pastel Pink", "Lavender", "Cream"], sizes: ["Small", "Medium"],
-    stock: 16, tags: ["custom", "name", "acrylic"], badges: ["Personalized"],
-    description: "A custom acrylic plaque with your name or message in elegant script. Send us the text at checkout.",
-    deliveryDays: "4-6", rating: 4.8,
-    images: [SB_IMG("1513475382585-d06e58bcb0e0"), SB_IMG("1549465220-1a8b9238cd48")],
-    reviews: [{ name: "Anum G.", rating: 5, text: "She cried happy tears. Thank you!" }]
-  },
-  {
-    id: "bd-001", name: "Birthday Pastel Surprise Set", category: "birthday-gifts",
-    price: 3500, oldPrice: 4100, colors: ["Pastel Mix"], sizes: ["Standard"],
-    stock: 7, tags: ["birthday", "set", "gift"], badges: ["Trending"],
-    description: "A birthday set with a mini bouquet, keychain, sticker sheet and handwritten card in a pastel box.",
-    deliveryDays: "3-5", rating: 4.9,
-    images: [SB_IMG("1513885535751-8b9238bd345a"), SB_IMG("1464349095431-e9a21285b5f3")],
-    reviews: [{ name: "Mehwish K.", rating: 5, text: "Best birthday surprise ever!" }]
-  },
-  {
-    id: "an-001", name: "Anniversary Rose & Photo Frame", category: "anniversary-gifts",
-    price: 2900, oldPrice: 3400, colors: ["Blush", "Gold"], sizes: ["Small", "Medium"],
-    stock: 5, tags: ["anniversary", "frame", "rose"], badges: ["Best Seller"],
-    description: "A slim photo frame with a single preserved rose and a personalised note. A memory worth keeping.",
-    deliveryDays: "3-5", rating: 4.8,
-    images: [SB_IMG("1518199266791-5375a83190b7"), SB_IMG("1487530811176-3780de880c2d")],
-    reviews: [{ name: "Saba H.", rating: 5, text: "Our anniversary was made!" }]
-  },
-  {
-    id: "fg-001", name: "Bestie Friendship Keychain Pair", category: "friendship-gifts",
-    price: 990, oldPrice: 1200, colors: ["Pink & Lilac", "Pearl & Cream"], sizes: ["Pair"],
-    stock: 19, tags: ["friendship", "pair", "keychain"], badges: ["New"],
-    description: "Two matching charms, one for you and one for your bestie. Little halves of one big friendship.",
-    deliveryDays: "2-4", rating: 4.7,
-    images: [SB_IMG("1529333166437-7750a6dd5a70"), SB_IMG("1606760227091-3dd870d97f1d")],
-    reviews: [{ name: "Tooba A.", rating: 5, text: "My bestie and I love them!" }]
-  },
-  {
-    id: "cp-001", name: "Couple Matching Keychains", category: "couple-gifts",
-    price: 1150, oldPrice: 1350, colors: ["Pink", "Blue", "Lavender"], sizes: ["Pair"],
-    stock: 13, tags: ["couple", "matching", "keychain"], badges: [],
-    description: "Matching heart keychains for two. One says yes, one says forever. Sold as a pair.",
-    deliveryDays: "2-4", rating: 4.6,
-    images: [SB_IMG("1518199266791-5375a83190b7"), SB_IMG("1529333166437-7750a6dd5a70")],
-    reviews: [{ name: "Kinza P.", rating: 4, text: "Cute matching set." }]
-  },
-  {
-    id: "gh-001", name: "Luxury Gift Hamper", category: "gift-hampers",
-    price: 5500, oldPrice: 6500, colors: ["Pastel Pink", "Cream"], sizes: ["Medium", "Large"],
-    stock: 4, tags: ["hamper", "luxury", "gift"], badges: ["Best Seller"],
-    description: "A premium hamper with a bouquet, chocolates, candles, a keychain and a handwritten card in a ribbon-tied box.",
-    deliveryDays: "4-6", rating: 4.9,
-    images: [SB_IMG("1513885535751-8b9238bd345a"), SB_IMG("1549465220-1a8b9238cd48")],
-    reviews: [{ name: "Javeria T.", rating: 5, text: "Stunning. Worth every rupee." }]
-  },
-  {
-    id: "ca-001", name: "Pastel Phone Charm Set", category: "cute-accessories",
-    price: 620, oldPrice: 800, colors: ["Pastel Mix"], sizes: ["Set of 3"],
-    stock: 30, tags: ["phone", "charm", "accessory"], badges: ["New"],
-    description: "Three mini charms for your phone or bag: a bow, a star and a cloud. Easy to clip on and swap.",
-    deliveryDays: "2-4", rating: 4.5,
-    images: [SB_IMG("1606760227091-3dd870d97f1d"), SB_IMG("1584344533721-8ebe3bcd56c0")],
-    reviews: [{ name: "Warda Z.", rating: 4, text: "So cute, perfect size." }]
-  },
-  {
-    id: "msb-001", name: "Mini Surprise Box", category: "mini-surprise-boxes",
-    price: 1300, oldPrice: 1550, colors: ["Pink", "White"], sizes: ["Standard"],
-    stock: 17, tags: ["surprise", "box", "mini"], badges: ["Trending"],
-    description: "A tiny pastel box with a mini flower, sticker, candy and a note. Small size, big smiles.",
-    deliveryDays: "2-4", rating: 4.7,
-    images: [SB_IMG("1513885535751-8b9238bd345a"), SB_IMG("1464349095431-e9a21285b5f3")],
-    reviews: [{ name: "Ruqayya M.", rating: 5, text: "Opened it and squealed!" }]
-  },
-  {
-    id: "pgb-001", name: "Personalized Name Gift Box", category: "personalized-gift-boxes",
-    price: 2400, oldPrice: 2800, colors: ["Blush", "Lavender", "Cream"], sizes: ["Small", "Medium"],
-    stock: 9, tags: ["personalized", "box", "name"], badges: ["Personalized"],
-    description: "A pastel gift box with your name printed on a ribbon tag and a custom message card inside.",
-    deliveryDays: "3-5", rating: 4.8,
-    images: [SB_IMG("1549465220-1a8b9238cd48"), SB_IMG("1513475382585-d06e58bcb0e0")],
-    reviews: [{ name: "Nimra O.", rating: 5, text: "Name tag was beautifully done." }]
+  /* ---------- Helpers ---------- */
+  function img(id, w) {
+    w = w || 900;
+    return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + w + "&q=80";
   }
-];
 
-/* Build final products with computed discount */
-window.SB_PRODUCTS = SB_RAW_PRODUCTS.map((p) => ({
-  ...p,
-  discountPercent: Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100)
-}));
+  function formatPKR(n) {
+    return "Rs. " + Number(n).toLocaleString("en-PK");
+  }
 
-window.SB_getProduct = (id) => window.SB_PRODUCTS.find((p) => p.id === id);
-window.SB_getCategory = (slug) => window.SB_CATEGORIES.find((c) => c.slug === slug);
-window.SB_formatPKR = (n) => "Rs. " + Number(n).toLocaleString("en-PK");
+  /* ---------- Categories ---------- */
+  var categories = [
+    { slug: "handmade-keychains",       name: "Handmade Keychains",       icon: "🔑", blurb: "Tiny charms made with love" },
+    { slug: "crochet-keychains",        name: "Crochet Keychains",        icon: "🧶", blurb: "Soft, cuddly crochet charms" },
+    { slug: "resin-keychains",          name: "Resin Keychains",          icon: "✨", blurb: "Glossy, glittery resin art" },
+    { slug: "flower-bouquets",          name: "Flower Bouquets",          icon: "💐", blurb: "Fresh-look blooms for every mood" },
+    { slug: "crochet-flower-bouquets",  name: "Crochet Flower Bouquets",  icon: "🌸", blurb: "Bouquets that never wilt" },
+    { slug: "artificial-flower-bouquets", name: "Artificial Flower Bouquets", icon: "🌷", blurb: "Lasting beauty, zero fuss" },
+    { slug: "customized-gifts",         name: "Customized Gifts",         icon: "🎀", blurb: "Made just for them" },
+    { slug: "birthday-gifts",           name: "Birthday Gifts",           icon: "🎂", blurb: "Celebrate in pastel style" },
+    { slug: "anniversary-gifts",        name: "Anniversary Gifts",        icon: "💕", blurb: "Love that keeps blooming" },
+    { slug: "friendship-gifts",         name: "Friendship Gifts",         icon: "👯", blurb: "For your favourite people" },
+    { slug: "couple-gifts",             name: "Couple Gifts",             icon: "💑", blurb: "Matching hearts, sweet moments" },
+    { slug: "gift-hampers",             name: "Gift Hampers",             icon: "🧺", blurb: "All-in-one gifting bundles" },
+    { slug: "cute-accessories",         name: "Cute Accessories",         icon: "🎧", blurb: "Little extras with big charm" },
+    { slug: "mini-surprise-boxes",      name: "Mini Surprise Boxes",      icon: "🎁", blurb: "Tiny boxes, huge smiles" },
+    { slug: "personalized-gift-boxes",  name: "Personalized Gift Boxes",  icon: "📦", blurb: "Your name, your story" }
+  ];
+
+  /* ---------- Products (sample catalog) ---------- */
+  var products = [
+    {
+      id: "kc-001", slug: "pastel-bunny-keychain", name: "Pastel Bunny Keychain",
+      category: "handmade-keychains", price: 650, oldPrice: 850,
+      badge: "Best Seller", isNew: false, trending: true, personalized: false, rating: 4.9, reviews: 128,
+      stock: 24, colors: ["Baby Pink", "Lavender", "Cream"], sizes: ["Standard"],
+      customizable: true, shortDesc: "A soft handmade bunny charm with a pearl bow.",
+      description: "Hand-sculpted bunny keychain finished in a pastel glaze with a tiny pearl bow. Perfect for bags, keys or gifting. Customize the name tag for a personal touch.",
+      images: [img("1576091160399-112ba8d25d1d"), img("1607344645866-009c320b63e0"), img("1513475382585-d06e58bcb0e0")],
+      reviewList: [
+        { name: "Ayesha K.", rating: 5, text: "So cute! Packaging was gorgeous." },
+        { name: "Hira M.", rating: 5, text: "Exactly like the picture, very soft." }
+      ]
+    },
+    {
+      id: "kc-002", slug: "crochet-strawberry-keychain", name: "Crochet Strawberry Keychain",
+      category: "crochet-keychains", price: 480, oldPrice: 600,
+      badge: "New", isNew: true, trending: true, personalized: false, rating: 4.8, reviews: 64,
+      stock: 15, colors: ["Red", "Pink"], sizes: ["Small", "Medium"],
+      customizable: false, shortDesc: "Sweet crochet strawberry with a leaf crown.",
+      description: "Lovingly crocheted strawberry keychain using soft cotton yarn. A fruity little accessory for your keys or bag.",
+      images: [img("1606813907291-d86efa9b94db"), img("1576091160399-112ba8d25d1d")],
+      reviewList: [{ name: "Sara R.", rating: 5, text: "Adorable and well stitched!" }]
+    },
+    {
+      id: "kc-003", slug: "resin-star-keychain", name: "Resin Star Keychain",
+      category: "resin-keychains", price: 720, oldPrice: 900,
+      badge: "Trending", isNew: false, trending: true, personalized: true, rating: 4.7, reviews: 52,
+      stock: 9, colors: ["Lavender", "Gold Glitter"], sizes: ["Standard"],
+      customizable: true, shortDesc: "Glossy resin star with glitter and dried petals.",
+      description: "Clear resin keychain filled with gold glitter and real dried petals. Add an initial to personalize it.",
+      images: [img("1611085583191-a2e07b27b5a7"), img("1513475382585-d06e58bcb0e0")],
+      reviewList: [{ name: "Zara T.", rating: 4, text: "Pretty shine, gift was loved." }]
+    },
+    {
+      id: "fb-001", slug: "blush-rose-bouquet", name: "Blush Rose Bouquet",
+      category: "flower-bouquets", price: 2400, oldPrice: 2900,
+      badge: "Best Seller", isNew: false, trending: false, personalized: false, rating: 4.9, reviews: 210,
+      stock: 6, colors: ["Blush Pink", "Cream"], sizes: ["Small", "Large"],
+      customizable: true, shortDesc: "Fresh roses wrapped in pastel tissue and ribbon.",
+      description: "A romantic bouquet of fresh blush roses, styled with greenery and wrapped in premium pastel paper. Add a handwritten card.",
+      images: [img("1526047932273-341f2a7631f9"), img("1563241527-3004b7be0ffd")],
+      reviewList: [{ name: "Maha J.", rating: 5, text: "Roses were fresh and fragrant!" }]
+    },
+    {
+      id: "cb-001", slug: "crochet-tulip-bouquet", name: "Crochet Tulip Bouquet",
+      category: "crochet-flower-bouquets", price: 1850, oldPrice: 2200,
+      badge: "New", isNew: true, trending: true, personalized: false, rating: 4.8, reviews: 40,
+      stock: 11, colors: ["Pink", "Lavender", "White"], sizes: ["Medium"],
+      customizable: true, shortDesc: "Handcrafted crochet tulips that last forever.",
+      description: "Five crochet tulips hand-stitched in soft cotton, arranged in a keepsake wrap. No watering needed!",
+      images: [img("1490750967868-88aa4486c946"), img("1518895949257-7621c3c786d7")],
+      reviewList: [{ name: "Noor A.", rating: 5, text: "Looks real and so elegant." }]
+    },
+    {
+      id: "ab-001", slug: "artificial-peony-bouquet", name: "Artificial Peony Bouquet",
+      category: "artificial-flower-bouquets", price: 1600, oldPrice: 1900,
+      badge: "Sale", isNew: false, trending: false, personalized: false, rating: 4.6, reviews: 77,
+      stock: 18, colors: ["Peach", "Blush"], sizes: ["Medium", "Large"],
+      customizable: false, shortDesc: "Lush silk peonies that look freshly picked.",
+      description: "High-quality silk peonies with realistic texture. Dust-resistant and perfect for home decor or gifting.",
+      images: [img("1487530811176-3780de880c2d"), img("1490750967868-88aa4486c946")],
+      reviewList: [{ name: "Fatima S.", rating: 4, text: "Very realistic, lovely colours." }]
+    },
+    {
+      id: "cg-001", slug: "name-engraved-mug", name: "Name Engraved Mug",
+      category: "customized-gifts", price: 1200, oldPrice: 1450,
+      badge: "Personalized", isNew: false, trending: false, personalized: true, rating: 4.8, reviews: 90,
+      stock: 30, colors: ["Pastel Pink", "White"], sizes: ["11oz"],
+      customizable: true, shortDesc: "Ceramic mug with a name and heart design.",
+      description: "A soft pastel ceramic mug personalized with any name and a heart motif. Dishwasher-safe.",
+      images: [img("1514228742587-6b1558fcca3d"), img("1517256064527-09c73fc73e38")],
+      reviewList: [{ name: "Bushra L.", rating: 5, text: "The name print is crisp." }]
+    },
+    {
+      id: "bd-001", slug: "birthday-glam-box", name: "Birthday Glam Box",
+      category: "birthday-gifts", price: 2100, oldPrice: 2500,
+      badge: "Trending", isNew: false, trending: true, personalized: false, rating: 4.9, reviews: 150,
+      stock: 8, colors: ["Pink", "Gold"], sizes: ["Standard"],
+      customizable: true, shortDesc: "Birthday box with candles, cards and treats.",
+      description: "A celebration box with a mini bouquet, sweet treats, candles and a personalized card.",
+      images: [img("1513885535751-8b9238bd345a"), img("1464349095431-e9a21285b5f3")],
+      reviewList: [{ name: "Iqra B.", rating: 5, text: "Birthday girl was thrilled!" }]
+    },
+    {
+      id: "an-001", slug: "anniversary-heart-hamper", name: "Anniversary Heart Hamper",
+      category: "anniversary-gifts", price: 3200, oldPrice: 3800,
+      badge: "Best Seller", isNew: false, trending: false, personalized: true, rating: 4.9, reviews: 118,
+      stock: 5, colors: ["Blush", "Cream"], sizes: ["Large"],
+      customizable: true, shortDesc: "Hamper with roses, chocolates and a love note.",
+      description: "Luxurious anniversary hamper with flowers, chocolates, a keepsake and a custom love note.",
+      images: [img("1518199266791-5375a83190b7"), img("1526047932273-341f2a7631f9")],
+      reviewList: [{ name: "Saba Y.", rating: 5, text: "Made our anniversary magical." }]
+    },
+    {
+      id: "fg-001", slug: "bestie-charm-set", name: "Bestie Charm Set",
+      category: "friendship-gifts", price: 900, oldPrice: 1100,
+      badge: "Sale", isNew: false, trending: true, personalized: false, rating: 4.7, reviews: 66,
+      stock: 20, colors: ["Pink", "Lavender"], sizes: ["Set of 2"],
+      customizable: false, shortDesc: "Matching keychains for your bestie.",
+      description: "A pair of matching handmade charms, perfect for best friends to share.",
+      images: [img("1607344645866-009c320b63e0"), img("1576091160399-112ba8d25d1d")],
+      reviewList: [{ name: "Komal D.", rating: 5, text: "My bestie loved it!" }]
+    },
+    {
+      id: "cp-001", slug: "couple-heart-keychains", name: "Couple Heart Keychains",
+      category: "couple-gifts", price: 1100, oldPrice: 1300,
+      badge: "Personalized", isNew: true, trending: false, personalized: true, rating: 4.8, reviews: 58,
+      stock: 14, colors: ["Pink & Lavender"], sizes: ["Set of 2"],
+      customizable: true, shortDesc: "Two halves of a heart, engraved with your names.",
+      description: "A matching pair of heart charms. Add initials or a short date to make them unique.",
+      images: [img("1516589178581-6cd7833ae3b2"), img("1607344645866-009c320b63e0")],
+      reviewList: [{ name: "Anam F.", rating: 5, text: "Sweetest couple gift ever." }]
+    },
+    {
+      id: "gh-001", slug: "pastel-gift-hamper", name: "Pastel Gift Hamper",
+      category: "gift-hampers", price: 3800, oldPrice: 4500,
+      badge: "Trending", isNew: false, trending: true, personalized: false, rating: 4.8, reviews: 88,
+      stock: 7, colors: ["Pastel Mix"], sizes: ["Large"],
+      customizable: true, shortDesc: "Hamper with bouquet, keychains and sweets.",
+      description: "A complete gifting bundle with a mini bouquet, two keychains, sweets and a ribbon-wrapped box.",
+      images: [img("1513201099705-a9746e1e201f"), img("1513885535751-8b9238bd345a")],
+      reviewList: [{ name: "Rimsha P.", rating: 5, text: "Everything was beautifully packed." }]
+    },
+    {
+      id: "ca-001", slug: "cute-bow-hair-clips", name: "Cute Bow Hair Clips",
+      category: "cute-accessories", price: 350, oldPrice: 450,
+      badge: "New", isNew: true, trending: false, personalized: false, rating: 4.6, reviews: 45,
+      stock: 40, colors: ["Pink", "Lavender", "Cream"], sizes: ["Set of 3"],
+      customizable: false, shortDesc: "Soft bow clips for everyday cuteness.",
+      description: "Set of three satin bow hair clips in pastel shades. Lightweight and comfortable.",
+      images: [img("1522335789203-aabd1fc54bc9"), img("1487412720507-e7ab37603c6f")],
+      reviewList: [{ name: "Laiba H.", rating: 4, text: "So cute, very light." }]
+    },
+    {
+      id: "ms-001", slug: "mini-surprise-box", name: "Mini Surprise Box",
+      category: "mini-surprise-boxes", price: 750, oldPrice: 950,
+      badge: "Best Seller", isNew: false, trending: false, personalized: false, rating: 4.9, reviews: 175,
+      stock: 22, colors: ["Pastel Pink"], sizes: ["Mini"],
+      customizable: false, shortDesc: "A tiny box packed with surprises.",
+      description: "Open the pastel box to discover a mini charm, a sticker and a sweet treat.",
+      images: [img("1513201099705-a9746e1e201f"), img("1549465220-1a8b9238cd48")],
+      reviewList: [{ name: "Hafsa N.", rating: 5, text: "Tiny box, huge smile!" }]
+    },
+    {
+      id: "pg-001", slug: "personalized-name-gift-box", name: "Personalized Name Gift Box",
+      category: "personalized-gift-boxes", price: 2300, oldPrice: 2700,
+      badge: "Personalized", isNew: false, trending: true, personalized: true, rating: 4.9, reviews: 96,
+      stock: 12, colors: ["Pink", "Cream", "Lavender"], sizes: ["Medium"],
+      customizable: true, shortDesc: "A keepsake box printed with the recipient's name.",
+      description: "Pastel keepsake box with a custom name plate, a mini bouquet and personalized card.",
+      images: [img("1549465220-1a8b9238cd48"), img("1513885535751-8b9238bd345a")],
+      reviewList: [{ name: "Maryam G.", rating: 5, text: "The name plate is gorgeous." }]
+    }
+  ];
+
+  /* ---------- Lookup helpers ---------- */
+  function getProduct(idOrSlug) {
+    for (var i = 0; i < products.length; i++) {
+      if (products[i].id === idOrSlug || products[i].slug === idOrSlug) return products[i];
+    }
+    return null;
+  }
+
+  function getCategory(slug) {
+    for (var i = 0; i < categories.length; i++) {
+      if (categories[i].slug === slug) return categories[i];
+    }
+    return null;
+  }
+
+  /* ---------- Single namespace ---------- */
+  var SB = {
+    brand: "ShopBloomie.pk",
+    tagline: "Little Things, Big Smiles!",
+    freeDeliveryMin: 3000,
+    categories: categories,
+    products: products,
+    img: img,
+    formatPKR: formatPKR,
+    getProduct: getProduct,
+    getCategory: getCategory
+  };
+
+  global.SB = SB;
+
+  /* Backwards-compatible aliases used by js/main.js and older pages */
+  global.SB_IMG = img;
+  global.SB_formatPKR = formatPKR;
+  global.SB_getProduct = getProduct;
+  global.SB_getCategory = getCategory;
+})(window);

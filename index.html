@@ -1,179 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ShopBloomie.pk · Little Things, Big Smiles!</title>
-  <meta name="description" content="Handmade keychains, flower bouquets and personalized gifts from ShopBloomie.pk. Free delivery above Rs. 3,000.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="Gifts, toys, beauty and more, delivered across Pakistan with Cash on Delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div id="site-header"></div>
 
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-copy reveal">
-        <span class="eyebrow">🎀 Handmade with love</span>
-        <h1>Make Every Moment <em>Bloom!</em></h1>
-        <p class="lead">Thoughtful gifts, handmade with love.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="category.html?cat=customized-gifts">Shop Now</a>
-          <a class="btn btn-ghost" href="#categories">Explore Collection</a>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text reveal">
+          <span class="eyebrow">New season · Cash on Delivery</span>
+          <h1>Little things,<br /><span class="grad-text">big smiles.</span></h1>
+          <p>Personalized gifts, playful toys and beauty favourites, picked with love and delivered across Pakistan.</p>
+          <div class="hero-cta">
+            <a href="category.html" class="btn">Shop Now</a>
+            <a href="category.html?cat=personalized-gift-boxes" class="btn btn-ghost">Gift Boxes</a>
+          </div>
         </div>
-        <div class="hero-stats">
-          <div><strong>2,000+</strong><span>Happy customers</span></div>
-          <div><strong>4.8★</strong><span>Average rating</span></div>
-          <div><strong>15</strong><span>Gift categories</span></div>
+        <div class="hero-visual reveal">
+          <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=900&q=80" alt="Colourful gift boxes" />
         </div>
       </div>
-      <div class="hero-media reveal">
-        <img src="https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=1000&q=80" alt="Blush rose bouquet">
-        <img class="float-a" src="https://images.unsplash.com/photo-1586952518485-72ff1dbfe5c8?auto=format&fit=crop&w=400&q=80" alt="Crochet bunny keychain">
-        <span class="sparkle s1">✦</span><span class="sparkle s2">♡</span><span class="sparkle s3">✿</span>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="categories">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Shop by</span>
-        <h2>Featured Categories</h2>
+    <!-- Categories -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Shop by category</h2>
+          <p>Find something special for every occasion.</p>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
       </div>
-      <div class="cat-grid" id="catGrid"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section tint">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Loved by many</span>
-        <h2>Best Sellers</h2>
+    <!-- Best sellers -->
+    <section class="section section-tint">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Best sellers</h2>
+          <p>Loved by thousands of happy customers.</p>
+        </div>
+        <div class="product-grid" id="bestGrid"></div>
       </div>
-      <div class="product-grid" id="bestSellers"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Just dropped</span>
-        <h2>New Arrivals</h2>
+    <!-- New arrivals -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>New arrivals</h2>
+          <p>Fresh picks added this week.</p>
+        </div>
+        <div class="product-grid" id="newGrid"></div>
       </div>
-      <div class="product-grid" id="newArrivals"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section tint">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">What's hot</span>
-        <h2>Trending Products</h2>
+    <!-- Trending -->
+    <section class="section section-tint">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Trending now</h2>
+          <p>What everyone is gifting right now.</p>
+        </div>
+        <div class="product-grid" id="trendGrid"></div>
       </div>
-      <div class="product-grid" id="trending"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Made just for them</span>
-        <h2>Personalized Gifts</h2>
-      </div>
-      <div class="product-grid" id="personalized"></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="offer-banner reveal">
+    <!-- Personalized gifts banner -->
+    <section class="section">
+      <div class="container promo reveal">
         <div>
-          <span class="eyebrow light">Limited time</span>
-          <h2>Special Offers</h2>
-          <p>Up to 30% off on gift hampers and bouquets. Use code <strong>BLOOM30</strong> at checkout.</p>
-          <a class="btn btn-light" href="category.html?cat=gift-hampers">Grab the deal</a>
+          <span class="eyebrow">Made just for them</span>
+          <h2>Personalized gift boxes</h2>
+          <p>Add a name, a photo or a message. Every box is packed by hand.</p>
+          <a href="category.html?cat=personalized-gift-boxes" class="btn">Create Yours</a>
         </div>
-        <div class="offer-art">🎁 🌷 🎀</div>
+        <img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=800&q=80" alt="Personalized gift" />
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section tint">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Kind words</span>
-        <h2>Customer Reviews</h2>
+    <!-- Offers -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Today's offers</h2>
+          <p>Limited-time deals across the store.</p>
+        </div>
+        <div class="offer-grid">
+          <div class="offer reveal"><strong>20% OFF</strong><span>Beauty &amp; skincare</span><a href="category.html?cat=beauty-skincare" class="btn btn-small">Shop</a></div>
+          <div class="offer reveal"><strong>Buy 2, Get 1</strong><span>Kids toys</span><a href="category.html?cat=toys-games" class="btn btn-small">Shop</a></div>
+          <div class="offer reveal"><strong>Free Gift</strong><span>On orders above Rs. 3,000</span><a href="category.html" class="btn btn-small">Shop</a></div>
+        </div>
       </div>
-      <div class="testimonial-grid">
-        <blockquote class="testimonial reveal"><p>"The keychain looked even cuter in person. Packaging felt like a luxury gift!"</p><footer>— Ayesha K., Lahore</footer></blockquote>
-        <blockquote class="testimonial reveal"><p>"Ordered a custom plaque for my mom's birthday. She cried happy tears!"</p><footer>— Anum G., Karachi</footer></blockquote>
-        <blockquote class="testimonial reveal"><p>"Fresh bouquet, fast delivery and a handwritten note. Will order again."</p><footer>— Hina B., Islamabad</footer></blockquote>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">@shopbloomie.pk</span>
-        <h2>Our Gallery</h2>
+    <!-- Testimonials -->
+    <section class="section section-tint">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>What customers say</h2>
+        </div>
+        <div class="testi-grid">
+          <blockquote class="testi reveal">"Ordered a personalized box for my sister. The packing was gorgeous!"<cite>— Ayesha, Lahore</cite></blockquote>
+          <blockquote class="testi reveal">"COD was smooth and the toys were exactly as pictured. Will order again."<cite>— Bilal, Karachi</cite></blockquote>
+          <blockquote class="testi reveal">"Fast delivery and the skincare set is my new favourite."<cite>— Mariam, Islamabad</cite></blockquote>
+        </div>
       </div>
-      <div class="gallery reveal">
-        <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=600&q=80" alt="Daisy keychain">
-        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80" alt="Pastel tulips">
-        <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=600&q=80" alt="Bow keychain">
-        <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80" alt="Gift box">
-        <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=600&q=80" alt="Flower bouquet">
-        <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=600&q=80" alt="Crochet keychain">
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section tint">
-    <div class="container">
-      <div class="newsletter reveal">
-        <h2>Join the Bloom Club 💌</h2>
-        <p>Get new arrivals, secret offers and cute surprises straight to your inbox.</p>
-        <form id="newsletterForm" class="newsletter-form">
-          <input type="email" id="newsEmail" placeholder="Your email address" required>
-          <button class="btn btn-primary" type="submit">Subscribe</button>
+    <!-- Gallery -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Gifted with love</h2>
+        </div>
+        <div class="gallery">
+          <img class="reveal" src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80" alt="Gift wrapping" />
+          <img class="reveal" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Plush toys" />
+          <img class="reveal" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80" alt="Beauty products" />
+          <img class="reveal" src="https://images.unsplash.com/photo-1512909006721-3d6018887383?w=600&q=80" alt="Flowers and gifts" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section">
+      <div class="container newsletter reveal">
+        <h2>Get 10% off your first order</h2>
+        <p>Join our list for new arrivals, offers and gift ideas.</p>
+        <form id="newsletterForm" class="news-form">
+          <input type="email" placeholder="Your email address" required aria-label="Email" />
+          <button class="btn" type="submit">Subscribe</button>
         </form>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script>
-    /* Homepage rendering */
+    /* Page-level code uses the SB namespace from js/main.js */
     (function () {
       const $ = (id) => document.getElementById(id);
-      const byTag = (tag) => SB_PRODUCTS.filter((p) => p.badges.includes(tag));
+      const byTag = (tag) => PRODUCTS.filter((p) => p.tag === tag);
 
-      $("catGrid").innerHTML = SB_CATEGORIES.map((c) => `
-        <a class="cat-card reveal" href="category.html?cat=${c.slug}">
-          <span class="cat-icon">${c.icon}</span>
-          <strong>${c.name}</strong>
-          <small>${c.blurb}</small>
-        </a>`).join("");
+      // Categories
+      $("catGrid").innerHTML = CATEGORIES.map(
+        (c) => `
+        <a href="category.html?cat=${c.slug}" class="cat-card reveal">
+          <img src="${SB.img(c.image, 400)}" alt="${c.name}" loading="lazy" />
+          <span>${c.name}</span>
+        </a>`
+      ).join("");
 
-      const fill = (id, list) => { $(id).innerHTML = list.map(SB.productCard).join(""); };
-      fill("bestSellers", byTag("Best Seller").slice(0, 4));
-      fill("newArrivals", byTag("New").concat(SB_PRODUCTS.slice(0, 2)).slice(0, 4));
-      fill("trending", byTag("Trending").concat(SB_PRODUCTS.slice(5, 7)).slice(0, 4));
-      fill("personalized", SB_PRODUCTS.filter((p) => p.category === "personalized-gift-boxes" || p.category === "customized-gifts").slice(0, 4));
+      // Product sections
+      const fill = (id, list) => {
+        const el = $(id);
+        if (el) el.innerHTML = list.map((p) => SB.productCard(p)).join("");
+      };
+      fill("bestGrid", byTag("Best Seller").slice(0, 8));
+      fill("newGrid", byTag("New").slice(0, 8));
+      fill("trendGrid", PRODUCTS.slice(0, 8));
 
-      $("newsletterForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const email = $("newsEmail").value.trim();
-        const list = SB.read(SB.KEYS.news, []);
-        if (!list.includes(email)) SB.write(SB.KEYS.news, [...list, email]);
-        e.target.reset();
-        SB.toast("Welcome to the Bloom Club 🌸");
-      });
+      // Newsletter
+      const form = $("newsletterForm");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          SB.toast("Thanks for subscribing! 🎉");
+          form.reset();
+        });
+      }
 
+      // Re-run reveal for dynamically inserted cards
       SB.setupReveal();
     })();
   </script>
