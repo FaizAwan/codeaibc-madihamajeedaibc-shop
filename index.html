@@ -8,19 +8,22 @@
 </head>
 <body>
   <header>
-    <a href="index.html" class="logo">Shop</a>
+    <h1>Shop</h1>
   </header>
 
   <main>
-    <h2>Categories</h2>
-    <!-- PLACEHOLDER: category.html is not created yet. The category cards link there. -->
-    <section id="categoryGrid" class="cat-grid"></section>
+    <section>
+      <h2>Categories</h2>
+      <!-- Category links point to category.html, which is a placeholder and not created yet. -->
+      <div id="categoryGrid" class="cat-grid"></div>
+    </section>
 
-    <h2>Products</h2>
-    <section id="productGrid" class="product-grid"></section>
+    <section>
+      <h2>Products</h2>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
   </main>
 
-  <!-- Data must load before main.js: main.js reads window.SB created in data.js -->
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>
